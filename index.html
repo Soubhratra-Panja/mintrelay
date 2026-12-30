@@ -10,7 +10,7 @@
       content="Design a fixed supply, run your own local blockchain simulation, inspect validator votes and download a tested ERC-20 development kit."
     />
     <link rel="icon" href="mark.svg" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
   </head>
   <body>
     <header>
@@ -70,7 +70,9 @@
             <section class="panel">
               <div class="spread">
                 <h2>Initial allocation</h2>
-                <button id="add" class="text">＋ Add account</button>
+                <div class="row">
+                  <button id="add" class="text">＋ Add account</button><span class="number">02</span>
+                </div>
               </div>
               <div id="segments" aria-hidden="true"></div>
               <div id="accounts"></div>
@@ -185,7 +187,7 @@
     <input type="file" id="file" accept="application/json,.json" hidden />
     <div id="toast" role="status" hidden></div>
     <script src="ledger.js"></script>
-    <script src="kit.js"></script>
+    <script src="kit.js?v=2"></script>
     <script src="art.js"></script>
     <script src="app.js"></script>
   </body>

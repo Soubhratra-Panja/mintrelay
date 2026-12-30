@@ -6,6 +6,7 @@ function MintKit(M, source) {
     private: true,
     version: '1.0.0',
     scripts: { test: 'node check.cjs' },
+    overrides: { tmp: '0.2.7', ws: '8.23.4' },
     devDependencies: {
       '@ethereumjs/util': '10.1.1',
       '@ethereumjs/vm': '10.1.1',

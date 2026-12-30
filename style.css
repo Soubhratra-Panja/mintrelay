@@ -482,6 +482,12 @@ textarea {
   line-height: 1.06;
   letter-spacing: -1.7px;
 }
+.spec > div {
+  max-width: 100%;
+}
+.spec .long {
+  font-size: clamp(21px, 2.4vw, 30px);
+}
 .spec p {
   color: #e0dcf9;
   font-size: 16px;
@@ -689,6 +695,7 @@ details summary {
   font-size: 13px;
 }
 .fork small {
+  display: block;
   margin-top: 2px;
 }
 .sheet {
@@ -897,7 +904,7 @@ textarea {
     padding: 9px 10px;
   }
   .spec .long {
-    font-size: 23px;
+    font-size: clamp(16px, 5vw, 23px);
   }
   .graph {
     max-height: 290px;
@@ -961,5 +968,30 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  header,
+  footer,
+  button,
+  #toast,
+  #exportBody .stack + .stack,
+  #exportBody .tools {
+    display: none !important;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .columns,
+  .stack {
+    display: block;
+  }
+  .panel {
+    break-inside: avoid;
+    margin: 10px 0;
+    box-shadow: none;
   }
 }

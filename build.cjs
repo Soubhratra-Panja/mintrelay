@@ -7,6 +7,7 @@ const read = (n) => fs.readFileSync(n, 'utf8');
 async function main() {
   fs.mkdirSync('build', { recursive: true });
   let html = read('index.html')
+    .replace(/\?v=\d+(?=")/g, '')
     .replaceAll('mark.svg', 'data:image/svg+xml;base64,' + fs.readFileSync('mark.svg').toString('base64'))
     .replace(
       /<link rel="stylesheet" href="style.css"\s*\/?>/,

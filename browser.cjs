@@ -6,7 +6,7 @@ const fs = require('node:fs'),
   { chromium } = require('playwright');
 const mime = { js: 'text/javascript', css: 'text/css', html: 'text/html', svg: 'image/svg+xml' };
 const server = createServer((req, res) => {
-  const file = req.url === '/' ? 'index.html' : req.url.slice(1);
+  const file = req.url === '/' ? 'index.html' : req.url.slice(1).split('?')[0];
   if (!/^[a-z]+\.(js|css|html|svg)$/.test(file) || !fs.existsSync(file)) return res.writeHead(404).end();
   res.writeHead(200, { 'Content-Type': mime[file.split('.')[1]] + '; charset=UTF-8' });
   res.end(fs.readFileSync(file));
