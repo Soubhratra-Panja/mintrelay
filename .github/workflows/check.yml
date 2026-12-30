@@ -1,0 +1,40 @@
+name: Verify MintRelay
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm install --ignore-scripts --no-save --no-package-lock playwright@1.58.2
+      - run: npm test
+      - run: node build.cjs
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: node browser.cjs
+      - name: Test the client kit downloaded from the studio
+        run: |
+          unzip -q build/download.zip -d build/client
+          cd build/client
+          node run.cjs
+          node verify.cjs proof.json
+          node erc20/check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: MintRelay-demo
+          path: |
+            build/*.html
+            build/*.zip
+            build/*.png
+          retention-days: 14

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f6fb" />
+    <title>MintRelay · Coin studio</title>
+    <meta
+      name="description"
+      content="Design a fixed supply, run your own local blockchain simulation, inspect validator votes and download a tested ERC-20 development kit."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="#studio"><img src="mark.svg" width="37" height="37" alt="" />MintRelay</a>
+        <nav aria-label="Workspace">
+          <button data-page="studio" aria-current="page">Studio</button
+          ><button data-page="network">Network</button><button data-page="explorer">Explorer</button
+          ><button data-page="export">Export</button>
+        </nav>
+        <div class="right">
+          <span class="tag"><i></i>Local sandbox</span
+          ><button id="help" class="icon" aria-label="Help">?</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="studio" class="screen">
+        <div class="intro">
+          <div>
+            <h1>Design your coin<span>.</span></h1>
+            <p>Set the supply, split it between accounts and test the network locally.</p>
+          </div>
+          <div class="row">
+            <button id="example">Load example</button
+            ><button id="brief" class="pale"><span>✦</span> Client brief</button>
+          </div>
+        </div>
+        <div class="columns">
+          <div class="stack">
+            <section class="panel">
+              <div class="spread">
+                <h2>Coin identity</h2>
+                <span class="number">01</span>
+              </div>
+              <div class="fields">
+                <label
+                  >Coin name<input
+                    id="name"
+                    maxlength="32"
+                    autocomplete="off"
+                    spellcheck="false" /></label
+                ><label
+                  >Symbol<input id="symbol" maxlength="8" autocomplete="off" spellcheck="false"
+                /></label>
+                <label
+                  >Total supply<input id="supply" inputmode="numeric" maxlength="27" autocomplete="off"
+                /></label>
+                <label>Decimals<input id="decimals" type="number" min="0" max="18" step="1" /></label>
+              </div>
+              <div class="row palette">
+                <strong>Finish</strong>
+                <div class="row" id="finish" role="group" aria-label="Coin finish"></div>
+                <small id="finishName"></small>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="spread">
+                <h2>Initial allocation</h2>
+                <button id="add" class="text">＋ Add account</button>
+              </div>
+              <div id="segments" aria-hidden="true"></div>
+              <div id="accounts"></div>
+              <div class="spread under">
+                <small>Account 1 receives network fees.</small><b id="total"></b>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="spread">
+                <h2>Network rules</h2>
+                <span class="number">03</span>
+              </div>
+              <div class="fields even">
+                <label
+                  >Validators<select id="validators">
+                    <option>4</option>
+                    <option>7</option>
+                    <option>10</option>
+                  </select></label
+                ><label
+                  >Fee in basis points<input id="fee" type="number" min="0" max="200" step="1"
+                /></label>
+              </div>
+              <p class="hint" id="rule"></p>
+              <p class="hint">
+                The ERC-20 export uses the same supply and allocation. Votes, locks and fees apply only in
+                the local network.
+              </p>
+            </section>
+          </div>
+          <div class="stack preview">
+            <section class="panel flush">
+              <div class="showcase">
+                <div id="stars"></div>
+                <div class="spec">
+                  <span class="eyebrow">COIN PREVIEW</span>
+                  <div>
+                    <h2 id="ticker"></h2>
+                    <p id="full"></p>
+                  </div>
+                  <button id="svg">Save SVG <span>↓</span></button>
+                </div>
+                <div id="coin"></div>
+              </div>
+              <div class="metrics">
+                <div><small>Total supply</small><b id="supplyOut"></b></div>
+                <div><small>Precision</small><b id="precisionOut"></b></div>
+                <div><small>Accounts</small><b id="accountOut"></b></div>
+              </div>
+            </section>
+            <div class="panel">
+              <div class="spread">
+                <h2>Network preview</h2>
+                <span class="tag lilac" id="quorum"></span>
+              </div>
+              <div class="mini" id="mini"></div>
+              <div class="spread"><span id="feePreview"></span><span>Fixed supply</span></div>
+              <div role="alert" class="error" id="invalid"></div>
+              <button id="create" class="primary wide">Create local coin <span>→</span></button
+              ><button class="wide" data-page="export" id="toExport">Review client kit</button>
+              <p class="hint">
+                Simulation only. No real funds, wallet connection or public-chain deployment. Test keys
+                last for this tab session.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="network" class="screen" hidden>
+        <div class="intro">
+          <div>
+            <h1>Network lab<span>.</span></h1>
+            <p id="networkName"></p>
+          </div>
+          <button data-page="explorer">Inspect ledger ↗</button>
+        </div>
+        <div id="networkBody"></div>
+      </section>
+      <section id="explorer" class="screen" hidden>
+        <div class="intro">
+          <div>
+            <h1>Block explorer<span>.</span></h1>
+            <p>Inspect finalized blocks, rival proposals and signed transactions.</p>
+          </div>
+          <button id="review">Verify a proof file</button>
+        </div>
+        <div id="explorerBody"></div>
+      </section>
+      <section id="export" class="screen" hidden>
+        <div class="intro">
+          <div>
+            <h1>Client kit<span>.</span></h1>
+            <p>Review the specification and download a reusable project for local testing.</p>
+          </div>
+          <button id="load">Open coin JSON</button>
+        </div>
+        <div id="exportBody"></div>
+      </section>
+      <footer>
+        <span id="status">Session only · Export to keep your work</span
+        ><a href="https://github.com/Soubhratra-Panja/mintrelay">Source code ↗</a>
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <div class="spread">
+        <h2 id="title"></h2>
+        <button class="icon" id="close" aria-label="Close">×</button>
+      </div>
+      <div id="content"></div>
+      <p id="modalError" role="alert" class="error"></p>
+    </dialog>
+    <input type="file" id="file" accept="application/json,.json" hidden />
+    <div id="toast" role="status" hidden></div>
+    <script src="ledger.js"></script>
+    <script src="kit.js"></script>
+    <script src="art.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

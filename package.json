@@ -1,0 +1,17 @@
+{
+  "name": "mintrelay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local coin design, replicated test ledger and ERC-20 project builder",
+  "scripts": {
+    "test": "node --test tests.cjs && node evm-tests.cjs",
+    "build": "node build.cjs"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.6.1",
+    "solc": "0.8.35",
+    "@ethereumjs/vm": "10.1.1",
+    "@ethereumjs/util": "10.1.1",
+    "ethers": "6.16.0"
+  }
+}

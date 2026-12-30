@@ -1,0 +1,4 @@
+node_modules/
+build/
+*.log
+demo-proof.json
